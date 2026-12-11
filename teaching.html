@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Teaching — Arpit Kumar Parija, financial economist at XLRI."><title>Teaching | Arpit Kumar Parija</title><link rel="stylesheet" href="style.css"></head><body><header><div class="nav"><a class="brand" href="index.html">Arpit Kumar Parija<span style="color:#a35d35">.</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="research.html">Research</a><a href="data.html">Data & code</a><a href="teaching.html" aria-current="page">Teaching</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav></div></header><main><div class="eyebrow">Learning economics</div><h1>Teaching</h1><p class="lead">Economic theory, policy, and applications using real-world data.</p><div class="grid"><article class="card"><h3>Macroeconomic Theory and Policy</h3><p>Growth, business cycles, monetary and fiscal policy, and the open economy.</p></article><article class="card"><h3>Economics for Managers</h3><p>Economic reasoning and its application to managerial decisions.</p></article><article class="card"><h3>Economic Environment for Business</h3><p>Macroeconomic conditions, entrepreneurial risk and policy analysis.</p></article></div><section class="section"><h2>Interactive Solow growth model</h2><p>Illustrative model: k(t+1) = s·k(t)<sup>0.33</sup> + (1−δ)k(t), with no population or technology growth. Change the parameters to explore convergence.</p><div class="sim"><div><label>Savings rate: <output id="sv">20%</output><input type="range" id="s" min="5" max="60" value="20"></label><label>Depreciation rate: <output id="dv">5%</output><input type="range" id="d" min="1" max="15" value="5"></label><p>Steady-state capital: <strong id="ss"></strong></p></div><svg id="chart" viewBox="0 0 500 250" role="img" aria-label="Simulated capital per worker over time"></svg></div></section><script>let s=document.querySelector('#s'),d=document.querySelector('#d');function draw(){let S=+s.value/100,D=+d.value/100,K=(S/D)**(1/.67),v=[1];for(let i=0;i<60;i++)v.push(S*v[i]**.33+(1-D)*v[i]);let m=Math.max(K,...v)*1.1,pts=v.map((z,i)=>`${45+i*7},${210-z/m*175}`).join(' ');document.querySelector('#sv').textContent=s.value+'%';document.querySelector('#dv').textContent=d.value+'%';document.querySelector('#ss').textContent=K.toFixed(2);document.querySelector('#chart').innerHTML=`<path d="M45 25V210H470" stroke="#859791" fill="none"/><path d="M45 ${210-K/m*175}H470" stroke="#a35d35" stroke-dasharray="5 5"/><polyline points="${pts}" stroke="#216260" stroke-width="3" fill="none"/><g fill="#52656a" font-size="12"><text x="45" y="230">0</text><text x="450" y="230">60</text><text x="210" y="245">Periods</text><text x="48" y="18">Capital per worker</text></g>`}s.oninput=d.oninput=draw;draw()</script></main><footer><div class="foot"><span>Arpit Kumar Parija · Financial Economics</span><a href="https://sites.google.com/view/arpitkumarparija/home">Original academic website</a></div></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Teaching — Arpit Kumar Parija, financial economist at XLRI.">
+    <title>Teaching | Arpit Kumar Parija</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation menu -->
+
+    <header>
+        <div class="nav">
+            <a class="brand" href="index.html">
+                Arpit Kumar Parija<span style="color:#a35d35">.</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="research.html">Research</a>
+                <a href="data.html">Data &amp; code</a>
+                <a href="teaching.html" aria-current="page">Teaching</a>
+                <a href="cv.html">CV</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Teaching section -->
+
+    <main>
+
+        <div class="eyebrow">Learning economics</div>
+
+        <h1>Teaching</h1>
+
+        <p class="lead">
+            Economic theory, policy, and applications using real-world data.
+        </p>
+
+        <div class="grid">
+
+            <!-- Course 1 -->
+
+            <article class="card">
+                <h3>Macroeconomic Theory and Policy</h3>
+                <p>
+                    Growth, business cycles, monetary and fiscal
+                    policy, and the open economy.
+                </p>
+            </article>
+
+            <!-- Course 2 -->
+
+            <article class="card">
+                <h3>Economics for Managers</h3>
+                <p>
+                    Economic reasoning and its application
+                    to managerial decisions.
+                </p>
+            </article>
+
+            <!-- Course 3 -->
+
+            <article class="card">
+                <h3>Economic Environment for Business</h3>
+                <p>
+                    Macroeconomic conditions, entrepreneurial
+                    risk and policy analysis.
+                </p>
+            </article>
+
+        </div>
+
+    </main>
+
+    <!-- Website footer -->
+
+    <footer>
+        <div class="foot">
+            <span>Arpit Kumar Parija · Financial Economics</span>
+
+            <a href="https://sites.google.com/view/arpitkumarparija/home">
+                Original academic website
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
